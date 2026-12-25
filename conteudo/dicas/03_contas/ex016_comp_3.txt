@@ -1,0 +1,5 @@
+São 6 bytes do número mais 11 de cada valor. O certo são 6 de cada um.
+~
+O COMP-3 vai depois do molde e antes do ponto final.
+~
+PIC S9(9)V99 COMP-3.

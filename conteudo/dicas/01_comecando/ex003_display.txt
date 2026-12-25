@@ -1,0 +1,5 @@
+São dois problemas: faltam espaços na primeira linha, e as duas últimas precisam virar uma.
+~
+Os espaços vão dentro das aspas.
+~
+É o primeiro texto que não pode pular de linha: DISPLAY "Carregando..." WITH NO ADVANCING

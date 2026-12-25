@@ -1,0 +1,24 @@
+Cortes e fatias
+
+O UNSTRING dá a cada pedaço o mesmo tratamento de um MOVE: texto à esquerda,
+número alinhado pela vírgula.
+
+    01 RELOGIO PIC X(8) VALUE "23:59:07".
+    01 H PIC 99.
+    01 M PIC 99.
+    01 S PIC 99.
+
+    UNSTRING RELOGIO DELIMITED BY ":" INTO H M S
+    DISPLAY M                *> 59
+
+Quando os pedaços têm sempre o mesmo tamanho, nem precisa dele. Dá para
+pegar uma fatia, dizendo onde começa e quantas letras tem:
+
+    DISPLAY RELOGIO(4:2)     *> 59
+
+Dois separadores seguidos dão um pedaço vazio. Para tratá-los como um só,
+use DELIMITED BY ALL.
+
+Onde se erra: dar menos destinos do que pedaços. Os que sobram se perdem, e
+só o ON OVERFLOW avisa. Outro engano é cortar um CSV que tem o separador
+dentro de aspas. O UNSTRING não sabe o que são aspas.

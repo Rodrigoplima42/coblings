@@ -1,0 +1,5 @@
+Leia o nome que o cobc diz não conhecer.
+~
+Para ele, PRECO-DESCONTO é um nome só.
+~
+Ponha um espaço antes e outro depois do hífen.

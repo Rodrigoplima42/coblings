@@ -1,0 +1,5 @@
+O cobc avisa que o valor é maior do que o lugar que vai recebê-lo.
+~
+Conte as letras do nome e os algarismos do salário.
+~
+O nome precisa de X(8), e o salário, de 9(5).

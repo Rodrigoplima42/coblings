@@ -1,0 +1,24 @@
+Quando parar
+
+Quase toda linguagem pergunta "continuo?". O PERFORM pergunta "já chega?".
+Se a resposta já é sim na primeira vez, o laço não roda nenhuma.
+
+Para rodar pelo menos uma vez, a pergunta pode ficar para o fim da volta:
+
+    01 N PIC 9 VALUE 5.
+
+    PERFORM WITH TEST AFTER UNTIL N > 3
+        DISPLAY N
+    END-PERFORM                           *> 5
+
+Se o número de voltas já é conhecido, há uma forma mais curta:
+
+    PERFORM 3 TIMES
+        DISPLAY "*" WITH NO ADVANCING
+    END-PERFORM                           *> ***
+
+Com um parágrafo, o END-PERFORM não aparece: PERFORM ATENDER UNTIL FILA = 0
+
+Onde se erra: traduzir "enquanto" ao pé da letra. O contrário de "maior ou
+igual" é "menor", e não "menor ou igual". É nessa troca que nascem as voltas
+a mais e a menos.

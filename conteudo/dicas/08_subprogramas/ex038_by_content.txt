@@ -1,0 +1,6 @@
+O DESCONTAR fez a conta em cima do PRECO que recebeu emprestado.
+~
+Mude só o CALL: o PRECO vai como cópia, e o FINAL-CLIENTE continua emprestado, para
+receber o resultado.
+~
+USING BY CONTENT PRECO BY REFERENCE FINAL-CLIENTE

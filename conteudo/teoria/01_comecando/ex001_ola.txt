@@ -1,0 +1,24 @@
+Uma linguagem de escritório
+
+O COBOL nasceu em 1959, de um comitê que queria uma linguagem para os
+negócios que gerentes também conseguissem ler. Por isso ele parece inglês,
+com verbos, frases e ponto final. Muitos bancos e governos ainda dependem
+dele.
+
+As divisões são quatro, sempre nesta ordem: IDENTIFICATION, com o nome do
+programa; ENVIRONMENT, com os arquivos e as regras do ambiente; DATA, com os
+dados; e PROCEDURE, com os comandos. A que não for usada pode faltar.
+
+    DISPLAY "Bom dia"
+    display "Boa noite"
+
+    *> Bom dia
+    *> Boa noite
+
+Maiúsculas e minúsculas dão no mesmo, menos dentro das aspas. O costume das
+maiúsculas vem do tempo em que só elas existiam nos cartões.
+
+O cobc traduz o programa para C e chama o gcc, que faz o executável.
+
+Onde se erra: esquecer o ponto final de um cabeçalho. O cobc só estranha a
+linha seguinte, e é nela que ele aponta o erro.

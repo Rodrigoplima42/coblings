@@ -1,0 +1,26 @@
+Colar sem apagar
+
+O STRING escreve no destino a partir da primeira letra e para quando acaba.
+O que já estava depois continua lá:
+
+    01 FAIXA PIC X(9) VALUE ALL "*".
+    01 AUTOR PIC X(12) VALUE "Ana Maria".
+    01 CAPA  PIC X(20) VALUE SPACES.
+
+    STRING "ola" DELIMITED BY SIZE INTO FAIXA END-STRING
+    DISPLAY FAIXA                           *> ola******
+
+Por isso o destino costuma receber MOVE SPACES antes.
+
+Quando o texto tem espaços no meio, parar no primeiro não serve. O TRIM tira
+só os das pontas:
+
+    STRING FUNCTION TRIM(AUTOR) DELIMITED BY SIZE
+           "!" DELIMITED BY SIZE INTO CAPA END-STRING
+    DISPLAY CAPA                            *> Ana Maria!
+
+Se o resultado não couber, o que sobra é cortado em silêncio, a não ser que
+haja ON OVERFLOW.
+
+Onde se erra: usar DELIMITED BY SPACE em um nome completo. Só o primeiro
+nome passa.

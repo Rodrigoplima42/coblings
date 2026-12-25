@@ -1,0 +1,25 @@
+Silêncio por padrão
+
+Um molde tem um tamanho fixo, então alguma coisa precisa acontecer quando o
+resultado não cabe. Sem ON SIZE ERROR, o GnuCOBOL guarda só os algarismos da
+direita:
+
+    01 PONTOS PIC 99 VALUE 90.
+
+    ADD 20 TO PONTOS
+    DISPLAY PONTOS                  *> 10
+
+Com ele, o dado fica como estava, e o seu comando roda:
+
+    MOVE 90 TO PONTOS
+    ADD 20 TO PONTOS
+        ON SIZE ERROR
+            DISPLAY "não cabe"
+    END-ADD                         *> não cabe
+    DISPLAY PONTOS                  *> 90
+
+Vale também para SUBTRACT, MULTIPLY, DIVIDE e COMPUTE. Uma divisão por zero
+conta como um resultado que não cabe.
+
+Onde se erra: esquecer o END-ADD. Tudo o que vem depois, até o próximo ponto
+final, passa a fazer parte do ON SIZE ERROR e só roda se der errado.

@@ -1,0 +1,24 @@
+Condições com nome
+
+O nível 88 não guarda nada e não ocupa memória. É uma pergunta pronta sobre
+o dado de cima. Ele aceita um valor, uma lista ou um intervalo:
+
+    01 SINAL PIC X VALUE "A".
+       88 PARADO VALUE "V" "A".
+       88 LIVRE  VALUE "D".
+
+    IF PARADO
+        DISPLAY "espere"
+    END-IF                  *> espere
+
+    SET LIVRE TO TRUE
+    DISPLAY SINAL           *> D
+
+O SET faz o caminho contrário: põe no dado o primeiro valor da condição.
+
+A vantagem é que o código do sinal fica em um lugar só. Se um dia mudar, os
+IF continuam iguais.
+
+Onde se erra: tratar o 88 como se fosse um dado. Ele não recebe valores:
+
+    MOVE "D" TO LIVRE   *> não compila

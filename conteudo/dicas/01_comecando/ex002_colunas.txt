@@ -1,0 +1,5 @@
+O cobc achou uma letra na coluna 7, que é só para marcas.
+~
+O primeiro DISPLAY e o STOP RUN estão no lugar certo. Alinhe os outros dois com eles.
+~
+Cada comando precisa ter 11 espaços antes.

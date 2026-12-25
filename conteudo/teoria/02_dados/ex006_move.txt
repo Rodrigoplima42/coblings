@@ -1,0 +1,28 @@
+Como o MOVE arruma as coisas
+
+O MOVE copia, apesar do nome: o valor continua também no lugar de origem. Um
+texto entra pela esquerda, e o resto é preenchido com espaços. Um número é
+alinhado pela vírgula, e o resto é preenchido com zeros.
+
+    01 COR    PIC X(5).
+    01 PAGINA PIC 9(3).
+    01 LINHA  PIC 9(3).
+
+    MOVE "azul" TO COR
+    DISPLAY "[" COR "]"      *> [azul ]
+    MOVE 7 TO PAGINA LINHA
+    DISPLAY PAGINA LINHA     *> 007007
+
+Com um valor escrito no código, o cobc percebe que não cabe e avisa. Com o
+valor de outro dado, o corte é silencioso:
+
+    01 ANO   PIC 9(4) VALUE 2000.
+    01 CURTO PIC 99.
+
+    MOVE ANO TO CURTO
+    DISPLAY CURTO   *> 00
+
+Foi assim o bug do milênio: anos guardados com dois algarismos, para
+economizar espaço.
+
+Onde se erra: contar errado as letras do molde.

@@ -1,0 +1,5 @@
+A segunda busca começou de onde a primeira parou, no RJ.
+~
+O índice precisa voltar ao 1 antes de cada busca.
+~
+Leve o SET I TO 1 para o começo do parágrafo PROCURAR.

@@ -1,0 +1,5 @@
+O cobc diz que falta o cabeçalho de uma divisão.
+~
+Ele vem logo antes do primeiro DISPLAY, alinhado com o PROGRAM-ID, e termina com ponto final.
+~
+Escreva: PROCEDURE DIVISION.

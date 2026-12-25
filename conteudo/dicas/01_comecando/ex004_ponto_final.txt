@@ -1,0 +1,5 @@
+O segundo DISPLAY parece estar dentro do IF, mas não está mais.
+~
+O ponto depois de "Menor de idade" fechou o IF antes da hora.
+~
+Tire os pontos de dentro do IF e feche-o com END-IF.

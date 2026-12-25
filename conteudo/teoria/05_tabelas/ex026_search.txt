@@ -1,0 +1,25 @@
+Índice não é número
+
+O INDEXED BY cria um índice, que não tem PIC e não precisa ser declarado. No
+mainframe, ele guarda a distância em bytes, e não a posição, o que poupa uma
+multiplicação a cada acesso. Por isso quem mexe nele é o SET:
+
+    01 LETRAS PIC X(5) VALUE "AEIOU".
+    01 REDEFINES LETRAS.
+       05 VOGAL PIC X OCCURS 5 TIMES INDEXED BY K.
+    01 ONDE PIC 9.
+
+    SET K TO 2
+    SEARCH VOGAL
+        WHEN VOGAL(K) = "O"
+            SET ONDE TO K
+    END-SEARCH
+    DISPLAY ONDE            *> 4
+    SET K UP BY 1
+    DISPLAY VOGAL(K)        *> U
+
+A busca é uma volta atrás da outra, a partir de onde o índice está. Se a
+tabela tem repetidos, dá para continuar: some 1 ao índice e busque de novo.
+
+Onde se erra: esquecer o AT END. Se nada servir, o programa segue sem
+avisar, com o índice fora da tabela.

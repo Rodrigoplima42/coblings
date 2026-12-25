@@ -1,0 +1,30 @@
+Memória emprestada
+
+O CALL não copia os dados: passa o endereço deles. A LINKAGE SECTION é um
+molde colocado por cima dessa memória. Só a ordem conta, e os nomes podem
+ser diferentes nos dois programas.
+
+    CALL "BATER"
+    CALL "BATER"
+
+    *> batidas: 1
+    *> batidas: 2
+
+    IDENTIFICATION DIVISION.
+    PROGRAM-ID. BATER.
+    DATA DIVISION.
+    WORKING-STORAGE SECTION.
+    01 QUANTAS PIC 9 VALUE 0.
+    PROCEDURE DIVISION.
+        ADD 1 TO QUANTAS
+        DISPLAY "batidas: " QUANTAS
+        GOBACK.
+    END PROGRAM BATER.
+
+O programa chamado continua na memória, com os dados como ficaram. O VALUE
+só vale na primeira vez. Para recomeçar do zero, use CANCEL "BATER".
+
+Na prática, cada programa fica no seu arquivo e é compilado sozinho.
+
+Onde se erra: terminar um subprograma com STOP RUN. Ele encerra tudo,
+inclusive quem chamou. Quem volta é o GOBACK.

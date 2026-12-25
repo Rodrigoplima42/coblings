@@ -1,0 +1,30 @@
+A vida de um contador
+
+A cada volta, o PERFORM VARYING faz três coisas: testa o UNTIL, roda os
+comandos e só então soma o passo. Por isso, depois do laço, o contador está
+no primeiro valor que fez a condição valer:
+
+    01 K PIC 99.
+
+    PERFORM VARYING K FROM 1 BY 1 UNTIL K > 3
+        CONTINUE
+    END-PERFORM
+    DISPLAY K   *> 04
+
+Então o molde precisa ter lugar para esse valor a mais, mesmo que o laço
+nunca o use.
+
+O passo pode ser negativo:
+
+    PERFORM VARYING K FROM 10 BY -5 UNTIL K = 0
+        DISPLAY K
+    END-PERFORM
+
+    *> 10
+    *> 05
+
+EXIT PERFORM sai do laço na hora, e EXIT PERFORM CYCLE pula para a próxima
+volta.
+
+Onde se erra: contar para trás até passar do zero. Sem S no molde, -1 vira
+1, e o laço não acaba nunca.

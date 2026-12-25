@@ -1,0 +1,24 @@
+Ordenar é um comando
+
+O SORT foi feito para arquivos maiores do que a memória, no tempo das fitas.
+Ele ordena por pedaços, no arquivo de trabalho, e depois junta tudo.
+
+Uma tabela também pode ser ordenada, sem arquivo nenhum:
+
+    01 SORTEIO.
+       05 BOLA PIC 99 OCCURS 4 TIMES.
+
+    MOVE "42071533" TO SORTEIO
+    SORT BOLA ON ASCENDING KEY BOLA
+    DISPLAY SORTEIO                   *> 07153342
+
+A segunda chave só é olhada quando a primeira empata. Se todas empatarem, a
+ordem entre os iguais não é garantida, a não ser com WITH DUPLICATES IN
+ORDER.
+
+No lugar do USING pode ir INPUT PROCEDURE, um parágrafo que escolhe o que
+entra, e no do GIVING, OUTPUT PROCEDURE, que recebe os registros já em
+ordem.
+
+Onde se erra: abrir antes os arquivos do USING e do GIVING. O SORT abre e
+fecha os dois por conta própria.

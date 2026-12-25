@@ -1,0 +1,22 @@
+O grupo é um texto
+
+Um grupo não tem PIC e, para o COBOL, é sempre um texto do tamanho da soma
+dos campos, mesmo que todos sejam números. Um MOVE para o grupo copia as
+letras uma a uma, sem olhar os moldes de dentro.
+
+    01 HORARIO.
+       05 HORA   PIC 99 VALUE 9.
+       05 FILLER PIC X  VALUE ":".
+       05 MINUTO PIC 99 VALUE 5.
+
+    DISPLAY HORARIO   *> 09:05
+
+FILLER é o nome de um campo que ninguém vai usar pelo nome. Ele também pode
+ser omitido.
+
+Os níveis vão de 01 a 49. O costume de pular de 5 em 5 deixa espaço para
+encaixar outro nível no meio.
+
+Onde se erra: zerar um grupo com MOVE 0. Como ele é um texto, vai um "0"
+seguido de espaços, e os campos numéricos ficam com lixo. O certo é
+INITIALIZE HORARIO, que zera cada campo conforme o molde dele.

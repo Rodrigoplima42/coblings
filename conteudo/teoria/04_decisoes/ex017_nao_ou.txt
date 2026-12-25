@@ -1,0 +1,23 @@
+O que a abreviação esconde
+
+Depois de um AND ou de um OR, o COBOL deixa você não repetir o dado e a
+comparação. O cobc completa com os últimos que viu:
+
+    01 N PIC 99 VALUE 15.
+
+    IF N > 10 AND < 20
+        DISPLAY "entre os dois"
+    END-IF                       *> entre os dois
+    IF N = 5 OR 15 OR 25
+        DISPLAY "é um deles"
+    END-IF                       *> é um deles
+
+Em português, "não é cinco ou quinze" quer dizer nenhum dos dois. Para o
+COBOL, o NOT = é a comparação repetida, e basta que uma das duas seja
+verdadeira.
+
+Negar uma condição troca o OR por AND. Na dúvida, escreva por extenso, ou
+negue tudo de uma vez: IF NOT (N = 5 OR 15)
+
+Onde se erra: misturar AND e OR sem parênteses. O AND é avaliado primeiro,
+mesmo que esteja escrito depois.

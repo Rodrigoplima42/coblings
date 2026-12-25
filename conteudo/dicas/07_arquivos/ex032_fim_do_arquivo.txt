@@ -1,0 +1,5 @@
+A diferença é de 50, o valor da última venda.
+~
+O laço dá uma volta a mais, a que descobre que o arquivo acabou, e nela o ADD também roda.
+~
+Leve o ADD para dentro do READ, em um NOT AT END.

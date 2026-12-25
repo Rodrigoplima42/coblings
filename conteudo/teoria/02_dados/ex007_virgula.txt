@@ -1,0 +1,20 @@
+Contas sem surpresas
+
+O V é só um lembrete de onde fica a vírgula. Na memória, 1.75 em um PIC 9V99
+são três algarismos: 175. O ponto só aparece quando o DISPLAY mostra o
+valor.
+
+    01 ALTURA PIC 9V99 VALUE 1.75.
+    01 SOMA   PIC 9V9.
+
+    DISPLAY ALTURA                 *> 1.75
+    DISPLAY LENGTH OF ALTURA       *> 3
+    COMPUTE SOMA = 0.1 + 0.2
+    DISPLAY SOMA                   *> 0.3
+
+A conta é feita em decimal, como no papel. Em muitas linguagens, 0.1 + 0.2
+dá 0.30000000000000004, porque elas usam frações binárias. Para quem cuida
+de dinheiro, essa diferença conta muito.
+
+Onde se erra: escrever o molde com ponto, como 9(3).99, para fazer contas.
+Isso é um dado editado, feito para ser mostrado.

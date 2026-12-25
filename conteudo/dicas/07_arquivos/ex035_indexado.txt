@@ -1,0 +1,5 @@
+A segunda leitura trouxe de volta o preço antigo, que ainda era o do arquivo.
+~
+Falta gravar o registro logo depois de mudar o preço.
+~
+Como o registro já existe, não é WRITE: é REWRITE PRODUTO

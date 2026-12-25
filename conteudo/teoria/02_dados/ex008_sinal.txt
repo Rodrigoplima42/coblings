@@ -1,0 +1,22 @@
+Onde mora o sinal
+
+O S diz que o número tem sinal, mas não gasta espaço nenhum. O sinal fica
+escondido no último algarismo, que é gravado como outro caractere quando o
+número é negativo:
+
+    01 FRIO PIC S99 VALUE -5.
+    01 CRU REDEFINES FRIO PIC XX.
+
+    DISPLAY FRIO   *> -05
+    DISPLAY CRU    *> 0u
+
+São os mesmos dois bytes, lidos primeiro como número e depois como texto.
+Por isso um arquivo antigo pode ter letras no meio dos valores: não é
+defeito, é sinal.
+
+Se o sinal precisa ocupar um lugar só dele, existe SIGN IS LEADING SEPARATE.
+
+O DISPLAY de um dado com S mostra sempre o sinal, até o de mais.
+
+Onde se erra: testar se um dado sem S é menor do que zero. Ele nunca é,
+porque o sinal se perdeu quando o valor foi guardado.

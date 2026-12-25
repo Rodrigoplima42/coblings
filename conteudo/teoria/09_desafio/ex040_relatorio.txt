@@ -1,0 +1,30 @@
+A quebra
+
+O truque é lembrar o valor anterior e comparar com o que chegou. Serve para
+qualquer lista em ordem. Aqui, conta letras seguidas:
+
+    01 FITA PIC X(6) VALUE "AABCCC".
+    01 P PIC 9.
+    01 Q PIC 9 VALUE 0.
+    01 ANTES PIC X VALUE "A".
+
+    PERFORM VARYING P FROM 1 BY 1 UNTIL P > 6
+        IF FITA(P:1) NOT = ANTES
+            PERFORM MOSTRAR
+            MOVE FITA(P:1) TO ANTES
+        END-IF
+        ADD 1 TO Q
+    END-PERFORM
+    PERFORM MOSTRAR            *> A2 B1 C3
+
+    MOSTRAR.
+        DISPLAY ANTES Q " " WITH NO ADVANCING
+        MOVE 0 TO Q.
+
+O MOSTRAR aparece duas vezes: na quebra e depois do laço, porque o último
+grupo não tem ninguém para quebrá-lo.
+
+Com cidade e loja, há duas quebras. A de fora fecha antes a de dentro.
+
+Onde se erra: usar dados fora de ordem. A mesma loja apareceria várias
+vezes, cada uma com um subtotal.

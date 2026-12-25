@@ -1,0 +1,5 @@
+Os cortes estão sendo feitos nos espaços de "Teclado sem fio".
+~
+Troque o separador do DELIMITED BY.
+~
+O separador vai entre aspas: ";"

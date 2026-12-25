@@ -1,0 +1,29 @@
+Fichas com etiqueta
+
+No arquivo sequencial, para chegar à ficha mil é preciso passar por 999. O
+indexado guarda, junto com os dados, um índice como o de um livro, e vai
+direto. Era o banco de dados de antes dos bancos de dados, e muitos sistemas
+ainda vivem dele. No mainframe, quem cuida dele é o VSAM.
+
+    SELECT FICHAS ASSIGN TO "fichas.dat"
+        ORGANIZATION IS INDEXED ACCESS MODE IS DYNAMIC
+        RECORD KEY IS NUMERO.
+
+    FD FICHAS.
+    01 FICHA.
+       05 NUMERO PIC 99.
+
+    OPEN OUTPUT FICHAS
+    WRITE FICHA FROM "30"
+    WRITE FICHA FROM "10"
+    CLOSE FICHAS
+    OPEN INPUT FICHAS
+    READ FICHAS NEXT
+    DISPLAY NUMERO        *> 10
+    CLOSE FICHAS
+
+RANDOM vai pela chave, SEQUENTIAL lê em ordem, e DYNAMIC faz os dois. Lido
+em ordem, ele já sai ordenado pela chave.
+
+Onde se erra: esquecer que o registro na memória e o do disco são cópias
+separadas. Só REWRITE leva a mudança de volta.

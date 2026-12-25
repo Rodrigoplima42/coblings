@@ -1,0 +1,25 @@
+Os quatro verbos
+
+As contas do COBOL eram frases: ADD, SUBTRACT, MULTIPLY e DIVIDE. Sem
+GIVING, o resultado fica no último dado citado:
+
+    01 CAIXAS PIC 99 VALUE 20.
+
+    DIVIDE 5 INTO CAIXAS
+    DISPLAY CAIXAS          *> 04
+    MULTIPLY 3 BY CAIXAS
+    DISPLAY CAIXAS          *> 12
+    ADD 1 2 3 TO CAIXAS
+    DISPLAY CAIXAS          *> 18
+
+Com GIVING, os dados da conta ficam como estavam, e só o do GIVING muda.
+
+O BY da divisão só existe com GIVING, porque a frase não diz onde guardar:
+
+    DIVIDE CAIXAS BY 5   *> não compila
+
+O REMAINDER vem depois do GIVING e guarda o resto, o que é prático para
+converter minutos em horas ou para saber se um número é par.
+
+Onde se erra: ler INTO como "por". DIVIDE 5 INTO CAIXAS é "quantas vezes o 5
+cabe em CAIXAS".

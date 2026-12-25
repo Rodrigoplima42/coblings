@@ -1,0 +1,28 @@
+Vinte perguntas
+
+A busca comum olha um por um. A do SEARCH ALL olha o do meio, e a resposta
+descarta metade da tabela. Com mil itens, bastam dez olhadas. Com um milhão,
+vinte.
+
+Ela não precisa do SET antes, porque é o próprio SEARCH ALL que escolhe por
+onde andar. Em troca, o WHEN só aceita a chave comparada com um sinal de
+igual.
+
+O ASCENDING KEY é uma promessa sua. O COBOL não confere nem ordena:
+
+    01 FORA PIC X(5) VALUE "UEIOA".
+    01 REDEFINES FORA.
+       05 LETRA PIC X OCCURS 5 TIMES
+          ASCENDING KEY LETRA INDEXED BY J.
+
+    SEARCH ALL LETRA
+        AT END
+            DISPLAY "sumiu"
+        WHEN LETRA(J) = "A"
+            DISPLAY "achei"
+    END-SEARCH               *> sumiu
+
+O A está ali, mas a busca foi para o lado errado.
+
+Onde se erra: preencher só parte da tabela. As posições vazias também
+precisam estar em ordem.

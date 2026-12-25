@@ -1,0 +1,5 @@
+Os moldes estão certos. O que falta é uma palavra no COMPUTE.
+~
+Ela vai antes do sinal de igual.
+~
+COMPUTE VALOR ROUNDED = ...

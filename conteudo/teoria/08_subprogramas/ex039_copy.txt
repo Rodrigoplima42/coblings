@@ -1,0 +1,24 @@
+Copiar e colar, com método
+
+O COPY age antes da compilação: o cobc troca a linha pelo conteúdo do
+arquivo e só depois começa a ler. O programa não sabe de onde veio cada
+declaração.
+
+    COPY CLIENTE REPLACING ==:P:== BY ==VIP==.
+
+    MOVE "Bia" TO VIP-NOME
+    DISPLAY VIP-NOME          *> Bia
+
+O que fica entre os pares de sinais de igual se chama pseudotexto. A troca
+só vale para palavras inteiras, e P-NOME seria uma palavra só. Os
+dois-pontos separam o P do resto do nome, e é por isso que aparecem em
+tantos copybooks.
+
+Em uma empresa, o registro de cada arquivo fica em um copybook. Quando um
+campo cresce, muda-se um lugar, e todos os programas são compilados de novo.
+
+O cobc procura na pasta atual e nas que vierem com a opção -I. O coblings
+aponta para a pasta copybooks.
+
+Onde se erra: esquecer de recompilar algum programa. Ele continua com o
+molde velho e lê os campos deslocados.

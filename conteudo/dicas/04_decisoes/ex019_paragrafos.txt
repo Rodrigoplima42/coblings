@@ -1,0 +1,5 @@
+Ninguém disse ao programa para parar depois de "Fechando".
+~
+Ele entrou no parágrafo ATENDER pela terceira vez, sem nenhum PERFORM.
+~
+Termine o PRINCIPAL com STOP RUN.

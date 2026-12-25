@@ -1,0 +1,5 @@
+NUMERO foi descrito, mas não está ligado a nada.
+~
+Quem liga é a PROCEDURE DIVISION do DOBRO. A do PRINCIPAL está certa.
+~
+PROCEDURE DIVISION USING NUMERO.

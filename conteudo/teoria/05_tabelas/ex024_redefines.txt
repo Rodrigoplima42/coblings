@@ -1,0 +1,23 @@
+Uma ficha, duas leituras
+
+O REDEFINES não copia nada e não gasta memória. São dois nomes para os
+mesmos bytes, então mudar um muda o outro:
+
+    01 CARIMBO PIC X(8) VALUE "20261225".
+    01 PARTES REDEFINES CARIMBO.
+       05 ANO PIC 9(4).
+       05 MES PIC 99.
+       05 DIA PIC 99.
+
+    DISPLAY DIA "/" MES    *> 25/12
+    MOVE 31 TO DIA
+    DISPLAY CARIMBO        *> 20261231
+
+Outro uso muito comum é o arquivo com linhas de tipos diferentes. O primeiro
+campo diz o tipo, e cada tipo tem a sua leitura do resto da linha.
+
+A nova leitura precisa vir logo depois do dado original, no mesmo nível, e
+não deve ser maior do que ele.
+
+Onde se erra: ler como número um pedaço que tem letras ou espaços. Aqui,
+isso derruba o programa. Sem o -debug, o resultado seria um número qualquer.

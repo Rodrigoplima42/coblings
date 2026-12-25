@@ -1,0 +1,27 @@
+Quatro maneiras de abrir
+
+INPUT só lê. OUTPUT cria o arquivo, ou esvazia o que existe. EXTEND escreve
+no fim. I-O lê e regrava.
+
+    SELECT NOTAS ASSIGN TO "notas.txt"
+        ORGANIZATION IS LINE SEQUENTIAL.
+
+    FD NOTAS.
+    01 NOTA PIC X(20).
+
+    OPEN OUTPUT NOTAS
+    WRITE NOTA FROM "comprar pão"
+    CLOSE NOTAS
+    OPEN INPUT NOTAS
+    READ NOTAS
+    DISPLAY NOTA            *> comprar pão
+    CLOSE NOTAS
+
+O FROM faz o MOVE e o WRITE em um comando só. O par dele na leitura é READ
+NOTAS INTO dado.
+
+Para mudar de leitura para gravação, o arquivo precisa ser fechado e aberto
+de novo.
+
+Onde se erra: dar OPEN OUTPUT em um arquivo que não era para perder. Não há
+pergunta nem lixeira, e ele fica vazio na hora, antes de qualquer WRITE.

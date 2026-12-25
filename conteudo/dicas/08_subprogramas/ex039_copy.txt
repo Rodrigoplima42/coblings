@@ -1,0 +1,7 @@
+Não existe nenhum dado que comece com NOVO.
+~
+Repita a linha do COPY, trocando uma palavra.
+~
+O que vem depois do BY é o que entra no lugar de :P: em cada nome.
+~
+COPY CLIENTE REPLACING ==:P:== BY ==NOVO==.

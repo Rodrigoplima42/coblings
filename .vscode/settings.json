@@ -1,0 +1,6 @@
+{
+    // As colunas em que cada parte da linha termina: a marca, a área A e o código.
+    "editor.rulers": [7, 11, 72],
+    "editor.insertSpaces": true,
+    "files.associations": { "*.cob": "cobol", "*.cpy": "cobol" }
+}

@@ -1,0 +1,7 @@
+A segunda divisão é por zero, então MEDIA ficou com o valor que já tinha.
+~
+O ON SIZE ERROR vem na continuação do DIVIDE, antes de qualquer outro comando.
+~
+O DISPLAY da média vai para dentro do NOT ON SIZE ERROR, e tudo termina com END-DIVIDE.
+~
+ON SIZE ERROR DISPLAY "Loja 2: sem clientes"

@@ -1,0 +1,28 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'python3'. Instale o Python 3.12 ou mais novo." >&2
+    exit 1
+fi
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+    echo "O coblings precisa do Python 3.12 ou mais novo (o seu é o $(python3 -V 2>&1 | cut -d' ' -f2))." >&2
+    exit 1
+fi
+if ! command -v cobc >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'cobc'. Instale o GnuCOBOL 3.2 ou mais novo." >&2
+    echo "No Fedora: sudo dnf install gnucobol. No Debian 13 e no Ubuntu 26.04: sudo apt install gnucobol3." >&2
+    exit 1
+fi
+versao=$(cobc --version | sed -n '1s/.*) //p')
+case $versao in
+    # O 4.0-early, apesar do número, é uma prévia de 2020, anterior ao 3.2.
+    *early*) serve= ;;
+    *) serve=$(printf '3.2\n%s\n' "$versao" | sort -V | head -n 1) ;;
+esac
+if [ "$serve" != 3.2 ]; then
+    echo "O coblings precisa do GnuCOBOL 3.2 ou mais novo (o seu é o ${versao:-desconhecido})." >&2
+    exit 1
+fi
+
+PYTHONPYCACHEPREFIX="$raiz/.cache" exec python3 -X utf8 "$raiz/src/main.py" "$@"

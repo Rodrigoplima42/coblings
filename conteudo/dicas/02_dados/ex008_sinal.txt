@@ -1,0 +1,5 @@
+100 menos 150 não é 50.
+~
+O problema está no molde do SALDO, e não nas contas.
+~
+O S vem antes do 9: PIC S9(4)

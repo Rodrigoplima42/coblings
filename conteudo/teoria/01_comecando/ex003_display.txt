@@ -1,0 +1,23 @@
+O que vai para a tela
+
+O DISPLAY recebe uma lista de valores, que podem ser textos, números
+escritos no código ou dados do programa. Entre um e outro basta um espaço no
+código, que não aparece na tela. A vírgula é opcional, e também não aparece.
+
+    DISPLAY 20 "/" 12         *> 20/12
+    DISPLAY "disse ""oi"""    *> disse "oi"
+    DISPLAY 'com "aspas"'     *> com "aspas"
+
+Para ter aspas dentro de um texto, escreva-as duas vezes, ou use apóstrofos
+por fora.
+
+O DISPLAY não faz contas. O resultado precisa ir antes para um dado:
+
+    DISPLAY 2 + 3   *> não compila
+
+Ele também pode mandar o texto para outro lugar, com UPON. Com UPON SYSERR,
+vai para a saída de erros.
+
+Onde se erra: esquecer o tamanho do dado. Se cabem dez letras e o nome tem
+três, saem as três e mais sete espaços, e o que vem depois parece longe
+demais.

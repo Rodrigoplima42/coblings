@@ -1,0 +1,22 @@
+Três maneiras de guardar um número
+
+O PIC diz quantos algarismos cabem. O que vem depois dele diz como são
+guardados.
+
+Sem nada, é DISPLAY: um byte por algarismo, legível em qualquer editor.
+COMP-3 é o decimal compactado: dois algarismos por byte, e o último meio
+byte fica para o sinal. COMP é o binário, em 1, 2, 4 ou 8 bytes.
+
+    01 A PIC S9(9).
+    01 B PIC S9(9) COMP-3.
+    01 C PIC S9(9) COMP.
+
+    DISPLAY LENGTH OF A   *> 9
+    DISPLAY LENGTH OF B   *> 5
+    DISPLAY LENGTH OF C   *> 4
+
+As contas e o DISPLAY funcionam igual com os três. O computador do mainframe
+faz contas com COMP-3 direto, sem converter.
+
+Onde se erra: abrir um arquivo com COMP-3 em um editor de texto. O que
+parece lixo é número. Gravar por ali estraga o arquivo.

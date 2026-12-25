@@ -1,0 +1,25 @@
+Moldes para os olhos
+
+Um molde com Z, vírgula, barra ou outro desenho é um dado editado. O MOVE
+para ele formata o número:
+
+    01 CHEQUE PIC ***,**9.99.
+    01 VENCE  PIC 99/99/9999.
+    01 SALDO  PIC -(4)9.
+
+    MOVE 45.5 TO CHEQUE
+    DISPLAY CHEQUE               *> *****45.50
+    MOVE 25122026 TO VENCE
+    DISPLAY VENCE                *> 25/12/2026
+    MOVE -12 TO SALDO
+    DISPLAY "[" SALDO "]"        *> [  -12]
+
+O asterisco no lugar do Z enche o espaço vazio. Era para ninguém acrescentar
+algarismos em um cheque. O sinal de menos repetido anda até encostar no
+número.
+
+A pontuação some junto com os zeros: em ZZ,ZZ9, o número 5 vira cinco
+espaços e um 5.
+
+Onde se erra: fazer contas com o dado editado. Ele é texto. Guarde o valor
+em um dado comum e use o editado só para mostrar.

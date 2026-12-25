@@ -1,0 +1,5 @@
+O programa caiu no READ, porque o arquivo ainda estava fechado.
+~
+Abra o arquivo para leitura antes do READ.
+~
+OPEN INPUT RECADOS

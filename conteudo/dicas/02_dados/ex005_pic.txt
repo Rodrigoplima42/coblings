@@ -1,0 +1,5 @@
+O cobc não achou nenhum dado chamado IDADE.
+~
+A declaração vai embaixo da de NOME, também com nível 01 e ponto no fim.
+~
+O molde é 9(3), e o valor vai sem aspas: PIC 9(3) VALUE 35.

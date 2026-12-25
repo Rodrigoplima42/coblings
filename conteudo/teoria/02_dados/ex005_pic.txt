@@ -1,0 +1,20 @@
+Contado em letras, não em tipos
+
+Em outras linguagens, um dado tem um tipo, e a máquina decide o tamanho. Em
+COBOL, quem decide é você, letra por letra. Isso vem das fichas e dos
+arquivos, em que cada campo tinha um lugar fixo.
+
+O número entre parênteses repete o símbolo: X(3) é o mesmo que XXX. O texto
+é completado com espaços à direita, e o número, com zeros à esquerda.
+
+    01 SIGLA  PIC X(4) VALUE "BA".
+    01 PONTOS PIC 9(4) VALUE 12.
+
+    DISPLAY "[" SIGLA "]"   *> [BA  ]
+    DISPLAY PONTOS          *> 0012
+
+Sem VALUE, o GnuCOBOL começa os números em zero e os textos com espaços. Em
+um mainframe, isso não é garantido.
+
+Onde se erra: usar 9 para CPF, CEP e telefone, só porque têm algarismos. Se
+ninguém vai fazer contas com ele, é um texto, e X evita surpresas.

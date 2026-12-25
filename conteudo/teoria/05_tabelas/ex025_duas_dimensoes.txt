@@ -1,0 +1,22 @@
+Tabelas dentro de tabelas
+
+Cada OCCURS acrescenta uma dimensão, e as posições vão na ordem dos níveis,
+de fora para dentro. Na memória, a última é a que anda mais depressa:
+
+    01 TEATRO.
+       05 FILA OCCURS 2 TIMES.
+          10 LUGAR PIC X OCCURS 3 TIMES.
+
+    MOVE "abcdef" TO TEATRO
+    DISPLAY LUGAR(2 1)        *> d
+    DISPLAY FILA(1)           *> abc
+
+FILA(1), sem a segunda posição, é a fatia inteira. Uma vírgula entre as
+posições é aceita, mas não muda nada.
+
+Com AFTER, o segundo contador volta ao começo a cada passo do primeiro, como
+os minutos e as horas de um relógio. Dois PERFORM, um dentro do outro, fazem
+o mesmo e deixam pôr comandos entre um laço e outro.
+
+Onde se erra: trocar a ordem das posições. Se as duas couberem nos dois
+tamanhos, o programa não cai: só dá o número errado.

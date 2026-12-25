@@ -1,0 +1,24 @@
+O que fazer com a metade
+
+O ROUNDED arredonda para o mais próximo, e a metade exata se afasta do zero:
+
+    01 N PIC S9.
+
+    COMPUTE N ROUNDED = 2.5
+    DISPLAY N                 *> +3
+    COMPUTE N ROUNDED = -2.5
+    DISPLAY N                 *> -3
+
+Arredondar sempre a metade para o mesmo lado, em milhões de contas, faz
+sobrar ou faltar dinheiro. Por isso existe o arredondamento para o par,
+conhecido como bancário:
+
+    COMPUTE N ROUNDED MODE IS NEAREST-EVEN = 2.5
+    DISPLAY N                 *> +2
+
+O ROUNDED também funciona nos quatro verbos: ADD, SUBTRACT, MULTIPLY e
+DIVIDE.
+
+Onde se erra: arredondar cada parcela e esperar que a soma feche. R$ 100 em
+três vezes dá três de 33,33, e falta um centavo. O costume é pôr a diferença
+em uma das parcelas.

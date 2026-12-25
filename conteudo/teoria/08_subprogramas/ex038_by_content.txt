@@ -1,0 +1,28 @@
+Por referência ou por conteúdo
+
+O normal é BY REFERENCE: os dois programas mexem no mesmo dado. É assim que
+o COBOL devolve resultados, já que o CALL não faz parte de uma conta.
+
+    01 VIDAS PIC 9 VALUE 7.
+
+    CALL "PERDER" USING BY CONTENT VIDAS
+    DISPLAY VIDAS                          *> 7
+    CALL "PERDER" USING VIDAS
+    DISPLAY VIDAS                          *> 6
+
+    IDENTIFICATION DIVISION.
+    PROGRAM-ID. PERDER.
+    DATA DIVISION.
+    LINKAGE SECTION.
+    01 X PIC 9.
+    PROCEDURE DIVISION USING X.
+        SUBTRACT 1 FROM X
+        GOBACK.
+    END PROGRAM PERDER.
+
+Quem decide é quem chama. O programa chamado não sabe se recebeu o original
+ou uma cópia.
+
+Onde se erra: passar um dado menor do que o molde da LINKAGE. Com o -debug,
+o programa cai e diz os dois tamanhos. Sem ele, o outro programa usaria a
+memória vizinha.

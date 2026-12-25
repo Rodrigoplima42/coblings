@@ -1,0 +1,5 @@
+O laço nem começou, porque 100 já é maior do que 30.
+~
+Escreva quando parar, e não quando continuar.
+~
+Pare quando o saldo for menor do que 30.

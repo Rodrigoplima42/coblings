@@ -1,0 +1,5 @@
+9,5 também é maior do que 6.
+~
+Os outros WHEN nem são olhados depois que um serve.
+~
+Ponha a condição mais exigente primeiro.

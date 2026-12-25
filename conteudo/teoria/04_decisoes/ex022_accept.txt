@@ -1,0 +1,24 @@
+De onde vêm os dados
+
+O ACCEPT lê uma linha e a guarda conforme o molde: o que passa do tamanho
+some, e o que falta vira espaço. Ele não mostra nada, então o costume é um
+DISPLAY com a pergunta antes.
+
+Ele também traz informações do sistema, com FROM:
+
+    01 HOJE PIC 9(8).
+
+    ACCEPT HOJE FROM DATE YYYYMMDD
+    DISPLAY HOJE(1:2)   *> 20
+
+HOJE fica com ano, mês e dia grudados. O (1:2) pega duas letras a partir da
+primeira: o século.
+
+Ler antes do laço e no fim de cada volta se chama leitura antecipada. O
+mesmo desenho serve para arquivos. Quem não gosta de escrever a leitura duas
+vezes usa EXIT PERFORM no meio do laço.
+
+Onde se erra: ler um número em um PIC 9 e confiar nele. Se a pessoa digitar
+letras, o GnuCOBOL guarda zero e não reclama. Quem precisa conferir lê em um
+PIC X e testa com FUNCTION TEST-NUMVAL, que dá zero quando o texto é um
+número.

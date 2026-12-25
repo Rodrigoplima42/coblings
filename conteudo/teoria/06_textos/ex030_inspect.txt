@@ -1,0 +1,25 @@
+Letra por letra
+
+O INSPECT tem três usos: contar, com TALLYING, trocar, com REPLACING, e
+traduzir um conjunto de letras por outro, com CONVERTING.
+
+    01 FONE PIC X(9) VALUE "5555-1234".
+
+    INSPECT FONE REPLACING ALL "-" BY "."
+    DISPLAY FONE                             *> 5555.1234
+    INSPECT FONE CONVERTING "1234" TO "9876"
+    DISPLAY FONE                             *> 5555.9876
+
+O texto muda no próprio lugar, e o tamanho dele nunca muda. Por isso a troca
+precisa ter o mesmo número de letras:
+
+    INSPECT FONE REPLACING ALL "." BY " - "   *> não compila
+
+No lugar de ALL, LEADING olha só o começo do texto, e FIRST, só a primeira
+vez.
+
+O TALLYING soma ao contador para que você possa juntar a contagem de vários
+textos em um só.
+
+Onde se erra: contar letras com acento. Para o COBOL, cada uma são dois
+caracteres.

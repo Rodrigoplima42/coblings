@@ -1,0 +1,22 @@
+A régua do cartão
+
+Um cartão perfurado tinha 80 colunas, uma letra em cada. As seis primeiras
+numeravam o cartão, para pôr a pilha em ordem se ela caísse no chão. As oito
+últimas identificavam o programa. Por isso o código vai só até a coluna 72,
+e o que passa dela é ignorado.
+
+As colunas de 8 a 11 são a área A, das divisões, dos parágrafos e do nível
+01. Da 12 em diante é a área B, dos comandos.
+
+Um comando pode ocupar várias linhas, sem nenhuma marca:
+
+    DISPLAY "A lua "
+            "é cheia"   *> A lua é cheia
+
+Aqui na teoria, os exemplos aparecem sem a margem da esquerda.
+
+Existe também o formato livre, sem colunas, com a opção -free do cobc. Quase
+todo o código que já existe usa o fixo.
+
+Onde se erra: passar da coluna 72 sem ver. O fim da linha some, e o erro
+fala de outra coisa. Uma letra com acento conta como duas.

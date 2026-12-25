@@ -1,0 +1,5 @@
+Para abrir, o dia precisa ser diferente de 6 e também de 7.
+~
+Troque uma palavra só.
+~
+IF DIA NOT = 6 AND 7

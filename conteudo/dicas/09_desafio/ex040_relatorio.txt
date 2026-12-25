@@ -1,0 +1,11 @@
+Comece pelo mais simples: some o valor ao SUBTOTAL e escreva o FECHAR-LOJA inteiro.
+~
+FECHAR-LOJA são quatro comandos: MOVE para NA-TELA, DISPLAY, ADD ao TOTAL e MOVE 0 ao SUBTOTAL.
+~
+A quebra é IF LOJA NOT = LOJA-ATUAL. Dentro dela, só feche a loja anterior se LOJA-ATUAL
+não estiver com espaços. Depois, guarde a loja nova em LOJA-ATUAL e mostre o nome.
+~
+Quando o arquivo acaba, a última loja ainda está aberta: PERFORM FECHAR-LOJA antes do total.
+~
+Os textos têm a mesma largura: "  Subtotal" e "TOTAL     " têm 10 caracteres cada um,
+antes de NA-TELA.

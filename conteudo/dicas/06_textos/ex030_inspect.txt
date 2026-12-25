@@ -1,0 +1,5 @@
+O 6 é a soma das duas palavras.
+~
+O contador precisa voltar a 0 antes do segundo INSPECT.
+~
+MOVE 0 TO QUANTAS

@@ -1,0 +1,5 @@
+O problema não está no laço, mas no contador.
+~
+Para o laço parar, I precisa chegar a 11.
+~
+11 tem dois algarismos: PIC 99.

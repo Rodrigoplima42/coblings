@@ -1,0 +1,5 @@
+Os espaços vêm de NOME e SOBRENOME, que têm lugar para 10 letras.
+~
+Os textos entre aspas podem continuar com SIZE.
+~
+NOME e SOBRENOME precisam de DELIMITED BY SPACE.

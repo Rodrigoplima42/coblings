@@ -1,0 +1,5 @@
+SITUACAO existe, mas ninguém disse que ela é o código deste arquivo.
+~
+A frase que falta vai no SELECT, antes do ponto final.
+~
+FILE STATUS IS SITUACAO

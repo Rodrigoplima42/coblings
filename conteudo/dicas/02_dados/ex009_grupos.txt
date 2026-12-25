@@ -1,0 +1,5 @@
+O dia recebeu os dois primeiros algarismos, que são do ano.
+~
+Os campos precisam vir na mesma ordem do texto: ano, mês e dia.
+~
+Só a ordem das três linhas muda. Os moldes continuam iguais.

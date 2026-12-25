@@ -1,0 +1,7 @@
+São duas mudanças: a direção da chave que já existe e uma segunda chave.
+~
+A segunda vai logo depois da primeira, na linha de baixo.
+~
+ON DESCENDING KEY TOTAL
+~
+ON ASCENDING KEY NOME

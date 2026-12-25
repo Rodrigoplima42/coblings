@@ -1,0 +1,5 @@
+O programa caiu ao procurar a posição 0.
+~
+Os quatro dias vão de 1 a 4.
+~
+Mude o começo e também o fim: FROM 1 e UNTIL I > 4.

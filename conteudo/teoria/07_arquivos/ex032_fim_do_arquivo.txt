@@ -1,0 +1,28 @@
+Como se descobre o fim
+
+Um arquivo não avisa que está na última linha. Só se descobre que acabou ao
+tentar ler mais uma. Por isso um arquivo com três linhas precisa de quatro
+leituras.
+
+    *> vazio.txt tem:
+
+    SELECT LISTA ASSIGN TO "vazio.txt"
+        ORGANIZATION IS LINE SEQUENTIAL.
+
+    FD LISTA.
+    01 ITEM PIC X(10).
+
+    OPEN INPUT LISTA
+    READ LISTA
+        AT END
+            DISPLAY "nada para ler"
+        NOT AT END
+            DISPLAY ITEM
+    END-READ              *> nada para ler
+    CLOSE LISTA
+
+Com a leitura no lugar certo, o arquivo vazio não precisa de nenhum cuidado
+especial. É um bom teste para qualquer programa que lê arquivos.
+
+Onde se erra: esquecer o END-READ. Os comandos seguintes entram no NOT AT
+END sem que o recuo mostre.

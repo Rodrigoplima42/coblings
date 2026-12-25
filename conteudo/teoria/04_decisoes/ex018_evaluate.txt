@@ -1,0 +1,24 @@
+Uma tabela de decisões
+
+O EVALUATE pode olhar um valor, em vez de TRUE. Cada WHEN traz os valores
+que servem, e vários WHEN seguidos dividem o mesmo comando:
+
+    01 MES PIC 99 VALUE 4.
+
+    EVALUATE MES
+        WHEN 2
+            DISPLAY "28 ou 29 dias"
+        WHEN 4 WHEN 6 WHEN 9 WHEN 11
+            DISPLAY "30 dias"
+        WHEN OTHER
+            DISPLAY "31 dias"
+    END-EVALUATE                 *> 30 dias
+
+O WHEN também aceita intervalos, como WHEN 1 THRU 3. Com ALSO, dá para
+decidir por dois dados ao mesmo tempo.
+
+Quem vem de outras linguagens procura o break, mas aqui não precisa: ao fim
+de um WHEN, a execução pula para depois do END-EVALUATE.
+
+Onde se erra: esquecer o WHEN OTHER. Se nenhum servir, nada acontece e
+ninguém avisa.

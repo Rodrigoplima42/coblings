@@ -1,0 +1,5 @@
+MESES e NOMES são dois pedaços diferentes da memória, e só o segundo foi preenchido.
+~
+A mudança é na linha do nível 01 de MESES.
+~
+01 MESES REDEFINES NOMES.

@@ -1,0 +1,29 @@
+O código de cada operação
+
+O primeiro algarismo diz a família: 0 é sucesso, 1 é fim do arquivo, 2 é
+problema com a chave, 3 é um erro que não se resolve tentando de novo, 4 é
+um erro do próprio programa, como ler um arquivo fechado, e 9 varia de um
+sistema para outro.
+
+O código é atualizado a cada OPEN, READ, WRITE e CLOSE. É um texto de duas
+letras, PIC XX, e não um número.
+
+Quando não ter o arquivo é normal, dá para dizer isso no SELECT:
+
+    SELECT OPTIONAL EXTRAS ASSIGN TO "nenhum.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS COD.
+
+    FD EXTRAS.
+    01 EXTRA PIC X(10).
+
+    01 COD PIC XX.
+
+    OPEN INPUT EXTRAS
+    DISPLAY COD              *> 05
+    CLOSE EXTRAS
+
+O 05 também é sucesso: abriu, mas não havia nada.
+
+Onde se erra: declarar FILE STATUS e nunca olhar para ele. Aí o erro não
+derruba mais o programa e também não é tratado.

@@ -1,0 +1,5 @@
+O programa dividiu 60 por 135.
+~
+Troque uma palavra só.
+~
+É TEMPO dividido por 60: DIVIDE TEMPO BY 60

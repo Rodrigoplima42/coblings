@@ -1,0 +1,7 @@
+Só o molde de NA-TELA precisa mudar.
+~
+Escreva o molde algarismo por algarismo, com o ponto no lugar dele: cinco antes da vírgula.
+~
+Em 0,75, o zero antes da vírgula aparece. Então o último algarismo antes dela é 9, e não Z.
+~
+O molde é ZZ.ZZ9,99

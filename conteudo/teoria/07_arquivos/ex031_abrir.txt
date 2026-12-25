@@ -1,0 +1,29 @@
+O arquivo e a sua ficha
+
+O registro do FD é a única janela para o arquivo. Cada READ joga fora o que
+estava nela e põe a linha seguinte. Para guardar uma linha, copie-a antes
+para a WORKING-STORAGE.
+
+    *> frutas.txt tem: uva / maracujá
+
+    SELECT FRUTAS ASSIGN TO "frutas.txt"
+        ORGANIZATION IS LINE SEQUENTIAL.
+
+    FD FRUTAS.
+    01 FRUTA PIC X(10).
+
+    OPEN INPUT FRUTAS
+    READ FRUTAS
+    READ FRUTAS
+    DISPLAY FRUTA         *> maracujá
+    CLOSE FRUTAS
+
+LINE SEQUENTIAL é o arquivo de texto comum, com quebras de linha. Sem essa
+frase, o COBOL espera registros de tamanho fixo, um colado no outro, como
+nas fitas.
+
+O nome no ASSIGN pode ser também o de um dado, e aí o programa escolhe o
+arquivo enquanto roda.
+
+Onde se erra: fazer um registro menor do que a linha. No GnuCOBOL 3.2, o
+resto dela vem no READ seguinte, como se fosse outra linha.

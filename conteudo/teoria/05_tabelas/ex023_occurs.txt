@@ -1,0 +1,22 @@
+Uma fila de moldes iguais
+
+OCCURS não pode ficar no nível 01, segundo o padrão. Por isso a tabela
+costuma ser um grupo com um campo repetido dentro. Na memória, as posições
+ficam coladas, e o grupo mostra todas de uma vez:
+
+    01 NOTAS.
+       05 NOTA PIC 99 OCCURS 5 TIMES VALUE 7.
+    01 QUAL PIC 9 VALUE 2.
+
+    MOVE 10 TO NOTA(QUAL + 1)
+    DISPLAY NOTAS              *> 0707100707
+
+A posição pode ser um número, um dado ou uma conta simples. Contar do 1 é
+natural para quem pensa em fichas: a primeira é a primeira.
+
+O tamanho é fixo e decidido por você. Com OCCURS 1 TO 50 TIMES DEPENDING ON,
+ele varia até o limite.
+
+Onde se erra: confiar que o COBOL sempre confere a posição. Aqui ele confere
+porque o coblings compila com -debug. Sem isso, a posição 6 leria, calada, o
+que estivesse na memória depois da tabela.

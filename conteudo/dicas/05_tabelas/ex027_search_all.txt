@@ -1,0 +1,5 @@
+O SEARCH ALL exige que a tabela diga por qual campo está ordenada.
+~
+A frase vai na declaração de PRODUTO, entre o OCCURS e o INDEXED BY.
+~
+ASCENDING KEY IS CODIGO

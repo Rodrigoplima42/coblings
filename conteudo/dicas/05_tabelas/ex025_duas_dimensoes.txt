@@ -1,0 +1,5 @@
+O M nunca sai do 1.
+~
+O AFTER vai na linha de baixo do VARYING, antes dos comandos do laço.
+~
+Depois do AFTER, é igual ao primeiro: AFTER M FROM 1 BY 1 UNTIL M > 3

@@ -1,0 +1,26 @@
+A conta em uma linha
+
+O COMPUTE usa as mesmas prioridades da escola: primeiro as potências, depois
+* e /, depois + e -. Parênteses mudam a ordem.
+
+    01 R PIC 9(4).
+
+    COMPUTE R = 2 + 3 * 4
+    DISPLAY R                  *> 0014
+    COMPUTE R = (2 + 3) * 4
+    DISPLAY R                  *> 0020
+    COMPUTE R = 2 ** 10
+    DISPLAY R                  *> 1024
+
+As casas decimais do meio da conta são mantidas, e só o resultado final é
+ajustado ao molde:
+
+    COMPUTE R = 7 / 2 * 2
+    DISPLAY R                  *> 0007
+
+Os nomes levam hífen porque o sublinhado não existia na época. O preço é que
+o cobc não tem como saber se A-B é um nome ou uma subtração, e escolhe o
+nome.
+
+Onde se erra: esquecer a palavra COMPUTE. Sem ela, o cobc não entende o
+sinal de igual e fala de outra coisa.

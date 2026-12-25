@@ -1,0 +1,26 @@
+Parágrafos não são funções
+
+Um parágrafo só é um nome para um ponto do programa. Não recebe nada, não
+devolve nada e usa os mesmos dados que todos os outros.
+
+    01 VOLTAS PIC 9 VALUE 0.
+
+    PERFORM GIRAR
+    PERFORM GIRAR
+    DISPLAY VOLTAS   *> 2
+
+    GIRAR.
+        ADD 1 TO VOLTAS.
+
+O PERFORM anota de onde saiu e volta no fim do parágrafo. Se a execução
+chega ali andando, sem PERFORM, não há para onde voltar, e ela passa direto
+para o que estiver embaixo.
+
+O GO TO também existe: vai e não volta. O código antigo está cheio dele, e o
+novo quase não o usa.
+
+O ponto final do último comando fecha o parágrafo, e o nome seguinte, na
+coluna 8, começa outro.
+
+Onde se erra: criar um parágrafo no meio do programa principal. Ele é
+executado também na passagem, além dos PERFORM.

@@ -1,0 +1,22 @@
+Frases e comandos
+
+Até 1985, a única maneira de fechar um IF era o ponto final. Aí entraram no
+padrão os terminadores, como END-IF, END-READ e END-PERFORM, que fecham só o
+bloco deles.
+
+    01 NIVEL PIC 9 VALUE 3.
+
+    IF NIVEL > 5
+        DISPLAY "alto"
+        DISPLAY "cuidado"
+    END-IF
+    DISPLAY "medido"   *> medido
+
+O estilo de hoje é fechar cada bloco com o seu END e deixar um ponto só, no
+fim do parágrafo. Você ainda vai encontrar muito código antigo com um ponto
+em cada linha. Fora de um IF ou de um laço, ele não atrapalha.
+
+O recuo é só para quem lê. O COBOL olha as palavras e os pontos.
+
+Onde se erra: pôr um ponto depois de um END-IF que está dentro de outro IF.
+O ponto fecha todos os que estiverem abertos, e não só o de dentro.

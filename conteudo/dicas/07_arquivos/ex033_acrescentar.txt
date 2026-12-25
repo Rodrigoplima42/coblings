@@ -1,0 +1,5 @@
+O arquivo foi apagado antes do WRITE.
+~
+O problema está no primeiro OPEN. O segundo, que só lê, está certo.
+~
+OPEN EXTEND DIARIO
