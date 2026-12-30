@@ -30,6 +30,8 @@ novo, que faz o próprio coblings funcionar. Não há mais nada para instalar.
 O pacote das versões anteriores do Debian e do Ubuntu é o 3.1, que não serve. O
 `gnucobol4` também não: apesar do número, é uma prévia mais antiga do que o 3.2.
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-cobol.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
